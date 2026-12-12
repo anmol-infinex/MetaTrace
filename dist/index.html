@@ -1,0 +1,378 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MetaTrace • Image forensics lab</title>
+<link rel=stylesheet href="style.css">
+<link rel="stylesheet" href="forensics.css"><link rel="stylesheet" href="orbit.css"><link rel="stylesheet" href="entrance.css">
+<dialog id="entrance" aria-label="MetaTrace introduction">
+<div id="binary" aria-hidden="true"></div>
+<div class="portrait"><canvas id="avatar" aria-hidden="true"></canvas></div>
+<div class="hairline" aria-hidden="true"><div class="reticle"></div></div>
+<div class="mast"><strong><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 10V3H10M22 3H29V10M29 22V29H22M10 29H3V22"/><path d="M3 16Q16 -2 29 16Q16 34 3 16Z"/><circle cx="16" cy="16" r="4"/></svg>MetaTrace</strong><span>IMAGE FORENSICS &nbsp; / &nbsp; OSINT</span><button id="omit">Skip intro</button></div>
+<div class="ident"><span>01 &nbsp; / &nbsp; IDENTITY</span><br>ANONYMOUS</div>
+<div class="follow">Move your cursor<br>to turn the mask</div>
+<div class="credit"><span>DESIGNED &amp; BUILT BY</span><h1>Anmol<br>Rathod</h1></div>
+<button id="enterLab"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 26L27 4M6 4H27V25"/></svg>Enter lab</button>
+<div class="leader" aria-hidden="true"><video id="trailer" muted playsinline preload="none"></video><b>AR</b><div>ANMOL RATHOD &nbsp; / &nbsp; METATRACE</div></div>
+</dialog>
+<script src="entrance.js"></script>
+<div id="reel" hidden role="dialog" aria-modal="true" aria-label="Countdown and image scan"><canvas id="film" aria-hidden="true"></canvas><div id="scanner" hidden aria-label="Image scan animation">
+<div class="scopeTitle">MT / 02 &nbsp; IMAGE SCAN <span id="sweepTime"></span></div>
+<canvas id="stream"></canvas>
+<div id="deck">
+<div class="plane backplate"></div><div class="plane glass"></div>
+<div class="plane monitor"><div id="scanImage"></div><div class="mesh"></div><div class="beam"></div><span id="scanLabel"></span></div>
+<div class="plane bracket"></div></div>
+<div id="scanText"></div>
+</div>
+<div class="filmbar"><span id="reelName"></span><button id="skip">Skip intro</button></div></div><header><div class="wrap bar"><strong><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-scan-eye"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+</svg>
+ MetaTrace</strong><span class="safe"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+ Local processing</span><button id="help"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-circle-help"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" />
+</svg>
+ Guide</button></div></header>
+<main class="wrap">
+<input hidden type=file multiple accept="image/*,.dng,.cr2,.nef,.heic,.avif" id="file">
+<section id="home">
+<div class="intro"><div class="eyebrow"><i></i> DIGITAL FORENSICS &nbsp; / &nbsp; OSINT</div>
+<h1>Inspect an image</h1>
+<p>Examine camera data, GPS coordinates and AI credentials. Your files stay on this device.</p>
+<div id="drop">
+
+<div class="badge"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-image-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21" />
+  <path d="m14 19.5 3-3 3 3" />
+  <path d="M17 22v-5.5" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+</div>
+<h2>Drop files or paste an image</h2>
+<p>Up to 20 images · 60 MB per file</p>
+<button class="primary pick"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-folder-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+</svg>
+ Choose images</button>
+<small>JPG · PNG · WEBP · HEIC · TIFF · AVIF · RAW</small>
+</div>
+</div><div id="orbital" aria-hidden="true"><div id="scene"><canvas id="space"></canvas><div id="planet"><canvas id="sphere"></canvas></div><canvas id="tracks"></canvas></div></div><div class="examples"><button id="sample"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-flask-conical"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+ Try a sample image <!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</button>
+<button id="demoPair">Try a two-image case</button> <button id="testAI">Try an AI declaration test</button>
+</div><div class="features">
+<article><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-layers"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+ <h3>Deep inspection</h3><p>See device and camera names, lens settings, EXIF, IPTC and XMP.</p></article>
+<article><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg>
+ <h3>GPS location</h3><p>Plot embedded coordinates on a world map.</p></article>
+<article><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-sliders-horizontal"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
+</svg>
+ <h3>Metadata editor</h3><p>Change selected tags or remove metadata from a copy.</p></article>
+</div></section>
+<div id="status" role=status></div>
+<section id="results" tabindex="-1" hidden>
+<div class="bar"><button id="back"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+ Start over</button><button class="pick"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-upload"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3v12" />
+  <path d="m17 8-5-5-5 5" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+</svg>
+ New image</button></div>
+<div id="batch" hidden><div class="bar"><select id="queue" aria-label="Select case image"></select><button id="batchSave">Batch JSON</button></div><p id="progress"></p></div>
+<div id="sheet"><article id="lab">
+<div id="shell"><span>MT &nbsp; / &nbsp; DIGITAL FORENSICS</span><span id="runtime"></span></div>
+<div class="bar"><div><h1>Image analysis report</h1><p id="caseName"></p></div><button id="pdf" class="primary">Print / PDF</button></div>
+<div class="byline"><span id="stamp"></span><span id="ref"></span></div>
+<div class="abstract"><figure><img id="thumb" alt="Selected image"><figcaption id="figureInfo"></figcaption></figure><div id="assessment">
+<div class="bar"><div class="eyebrow">AI ORIGIN</div><span id="credential"></span></div>
+<h2 id="verdict"></h2><p id="reason"></p>
+<details id="more"><summary>Evidence &amp; SynthID check</summary><div class="checks"><div><b>Source tags &amp; generator clues</b><p id="traceTags"></p></div>
+<div><b>Invisible watermark</b><p><a href="https://synthid.com/" target="_blank" rel="noreferrer">Open Google SynthID Detector ↗</a></p>
+<label>Record external result <select id="watermark"><option value="none">Not checked</option><option value="positive">Detected</option><option value="negative">Not detected</option><option value="uncertain">Inconclusive</option></select></label></div></div>
+<p id="limits">Local checks read metadata and embedded credentials. To check SynthID, upload the same file to Google separately. Your selection is marked as self-reported.</p>
+</details><p id="simulation" hidden>QA simulation · This illustration carries a deliberately added AI declaration signed with a test certificate. It demonstrates why a valid signature alone cannot prove image origin.</p>
+</div>
+</div><nav id="tabs"><button class="active">Findings</button><button>Pixel analysis</button><button>Extract text</button><button>Provenance</button><button>Fingerprints</button></nav>
+<section><div class="review"><div id="signals"></div></div><p>These checks flag clues for review. Missing tags, editing software and compression differences cannot establish authenticity.</p></section>
+<section hidden><div class="bar tools"><button id="ela">JPEG error analysis</button><button id="compare">Compare another image</button><button id="nextFile" hidden>Compare next in batch</button><input id="second" type="file" accept="image/*" hidden></div>
+<p id="pixelNote">Compare two aligned images or view JPEG recompression differences. Bright areas indicate larger differences.</p>
+<div id="pair" hidden><figure><img id="before" alt="Reference"><figcaption>Reference</figcaption></figure><figure><img id="after" alt="Comparison"><figcaption id="caption"></figcaption></figure></div>
+<label id="gainLabel" hidden>Difference amplification <input id="gain" type="range" min="1" max="40" value="10"></label><canvas id="heat" hidden></canvas></section>
+<section hidden><button id="ocr">Read English text</button><p id="ocrNote">Runs locally. Check names and numbers against the image.</p><pre id="words"></pre></section>
+<section hidden><button id="verify">Check embedded C2PA</button><p id="proof">Checks the embedded manifest and its binding to the file locally. Signer trust and online revocation are not checked.</p><h3>Reverse image search</h3><p>Open a provider and choose the image there. Uploading it shares the file with that provider.</p><a href="https://lens.google.com/" target="_blank" rel="noreferrer">Google Lens ↗</a> &nbsp; <a href="https://tineye.com/" target="_blank" rel="noreferrer">TinEye ↗</a></section>
+<section hidden><p>Use SHA-256 or SHA-512 to compare files. MD5 is provided for legacy matching. The 64-bit difference hash compares visual patterns.</p><div id="prints"></div></section>
+</article>
+<article class="overview"><div class="bar"><h3>Device &amp; camera</h3><button id="jump">Edit copy ↓</button></div><dl id="overview"></dl><p id="notice"></p></article><div class="layout"><aside>
+<article><img id="photo" alt="Image preview"><h3 id="filename"></h3><p id="summary"></p></article>
+<article><h3><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg>
+ GPS location</h3><div id="map"><b id="marker"></b></div><p id="coords"></p><a id="link" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></article>
+<article id="geoExtra" hidden><p id="gpsExtra"></p><a target="_blank" rel="noreferrer" id="sat">Satellite view ↗</a></article></aside>
+<article><nav><button id="inspect" class="active"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-list-filter"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</svg>
+ Metadata</button><button id="edit"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-pencil-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 21h8" />
+  <path d="m15 5 4 4" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+</svg>
+ Edit copy</button></nav>
+<div id="data"><div class="bar"><input id="query" placeholder="Search tags or values" aria-label="Search tags or values"><button id="report"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+ JSON</button></div><p id="count"></p><div id="rows"></div></div>
+<form hidden id="editor"><h2>Export a new JPEG</h2><p>Only the fields below will be written. Other original tags are discarded. The image is re-encoded at high quality. Transparency becomes white and animation is flattened.</p>
+<div id="fields"></div><button type=button id="clear">Clear GPS</button> <button type=button id="reset">Restore fields</button>
+<p id="error" role=alert></p><button class="primary"><!-- @license lucide-static v1.91.0 - ISC -->
+<svg
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+ Save edited JPEG</button> <button type=button id="strip">Save without source tags</button></form>
+</article></div></div></section>
+<footer>MetaTrace <span> / </span> Image analysis toolkit</footer></main>
+<dialog id="guide"><h2>Using MetaTrace</h2><p>Choose, drop or paste images. Batch summaries cover file hashes, camera models and GPS. Select each file for detailed analysis. Your file stays in this browser. Download JSON for a searchable record, which may contain private information.</p><h3>Where was it taken?</h3><p>GPS tags can be missing or edited. The pin shows recorded coordinates, not proof of capture. Opening Google Maps sends those coordinates to Google.</p><h3>Editing a copy</h3><p>Use a browser-decodable still image up to 40 megapixels. Text fields use printable ASCII for EXIF compatibility. For HEIC, TIFF and RAW files, available tags and previews vary. The file limit is 60 MB.</p><button class="primary" id="close">Got it</button></dialog>
+<script src="exif-reader.js"></script><script src="piexif.js"></script><script src="details.js"></script><script src="app.js"></script><script src="md.js"></script><script src="tesseract.min.js"></script><script src="ai.js"></script><script src="lab.js"></script><script src="orbit.js"></script><script src="cinema.js"></script></html>
